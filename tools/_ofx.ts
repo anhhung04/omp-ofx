@@ -152,18 +152,11 @@ export function deletePath(obj: Record<string, unknown>, path: string): boolean 
 const SECRET_KEY = /token|key|secret|password|passphrase/i;
 
 export function redactSecrets(value: unknown, keyHint = ""): unknown {
+  if (value === undefined || value === null || value === "") return value;
+  if (SECRET_KEY.test(keyHint)) return "***";
   if (Array.isArray(value)) return value.map((v) => redactSecrets(v));
-  if (typeof value === "object" && value !== null) {
-    const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = redactSecrets(v, k);
-    return out;
-  }
-  if (
-    SECRET_KEY.test(keyHint) &&
-    typeof value === "string" &&
-    value.length > 0
-  ) {
-    return "***";
+  if (typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, redactSecrets(child, key)]));
   }
   return value;
 }

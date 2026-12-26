@@ -1,9 +1,12 @@
 {
   "name": "@anhhung04/omp-ofx",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "OMP plugin: OFX red-team workflow engine integration — run/list/validate workflows, manage detached sessions and fleets, cloud profiles/instances, config, module scaffolding",
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
+  "scripts": {
+    "test": "bun test"
+  },
   "omp": {
     "tools": [
       "./tools/ofx_flow_run.ts",
